@@ -1,0 +1,1102 @@
+[
+ {
+  "id": "v01-drakon-zero",
+  "n": 1,
+  "name": "Drakon Zero",
+  "type": "attack",
+  "blades": 4,
+  "bit": "point",
+  "emblem": "dragon",
+  "metal": "Titanium",
+  "energy": "Blue",
+  "color": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "stats": [
+   90,
+   37,
+   39
+  ],
+  "tris": 32352
+ },
+ {
+  "id": "v02-nova-bastion",
+  "n": 2,
+  "name": "Nova Bastion",
+  "type": "defense",
+  "blades": 6,
+  "bit": "gear",
+  "emblem": "bolt",
+  "metal": "Copper",
+  "energy": "Orange",
+  "color": [
+   1.0,
+   0.38,
+   0.02
+  ],
+  "stats": [
+   37,
+   95,
+   46
+  ],
+  "tris": 37080
+ },
+ {
+  "id": "v03-quasar-lancer",
+  "n": 3,
+  "name": "Quasar Lancer",
+  "type": "stamina",
+  "blades": 3,
+  "bit": "ball",
+  "emblem": "crown",
+  "metal": "Crimson",
+  "energy": "White",
+  "color": [
+   0.75,
+   0.88,
+   1.0
+  ],
+  "stats": [
+   27,
+   44,
+   99
+  ],
+  "tris": 30156
+ },
+ {
+  "id": "v04-pulsar-prime",
+  "n": 4,
+  "name": "Pulsar Prime",
+  "type": "balance",
+  "blades": 4,
+  "bit": "flat",
+  "emblem": "star",
+  "metal": "Violet",
+  "energy": "Purple",
+  "color": [
+   0.55,
+   0.15,
+   1.0
+  ],
+  "stats": [
+   73,
+   66,
+   69
+  ],
+  "tris": 32636
+ },
+ {
+  "id": "v05-helix-reaver",
+  "n": 5,
+  "name": "Helix Reaver",
+  "type": "attack",
+  "blades": 3,
+  "bit": "flat",
+  "emblem": "vortex",
+  "metal": "Gold",
+  "energy": "Yellow",
+  "color": [
+   1.0,
+   0.8,
+   0.05
+  ],
+  "stats": [
+   81,
+   36,
+   35
+  ],
+  "tris": 28294
+ },
+ {
+  "id": "v06-zenith-surge",
+  "n": 6,
+  "name": "Zenith Surge",
+  "type": "defense",
+  "blades": 8,
+  "bit": "point",
+  "emblem": "dragon",
+  "metal": "Pearl",
+  "energy": "Green",
+  "color": [
+   0.1,
+   1.0,
+   0.25
+  ],
+  "stats": [
+   35,
+   98,
+   52
+  ],
+  "tris": 40920
+ },
+ {
+  "id": "v07-tempest-cyclone",
+  "n": 7,
+  "name": "Tempest Cyclone",
+  "type": "stamina",
+  "blades": 2,
+  "bit": "gear",
+  "emblem": "bolt",
+  "metal": "Emerald",
+  "energy": "Pink",
+  "color": [
+   1.0,
+   0.1,
+   0.55
+  ],
+  "stats": [
+   41,
+   55,
+   88
+  ],
+  "tris": 26680
+ },
+ {
+  "id": "v08-obsidian-fang",
+  "n": 8,
+  "name": "Obsidian Fang",
+  "type": "balance",
+  "blades": 6,
+  "bit": "ball",
+  "emblem": "crown",
+  "metal": "Gunmetal",
+  "energy": "Red",
+  "color": [
+   1.0,
+   0.07,
+   0.04
+  ],
+  "stats": [
+   65,
+   67,
+   73
+  ],
+  "tris": 36608
+ },
+ {
+  "id": "v09-solar-halo",
+  "n": 9,
+  "name": "Solar Halo",
+  "type": "attack",
+  "blades": 5,
+  "bit": "ball",
+  "emblem": "star",
+  "metal": "BlackChrome",
+  "energy": "Cyan",
+  "color": [
+   0.0,
+   1.0,
+   0.9
+  ],
+  "stats": [
+   83,
+   40,
+   27
+  ],
+  "tris": 35834
+ },
+ {
+  "id": "v10-lunar-warden",
+  "n": 10,
+  "name": "Lunar Warden",
+  "type": "defense",
+  "blades": 7,
+  "bit": "flat",
+  "emblem": "vortex",
+  "metal": "Cobalt",
+  "energy": "Red",
+  "color": [
+   1.0,
+   0.07,
+   0.04
+  ],
+  "stats": [
+   34,
+   96,
+   55
+  ],
+  "tris": 37530
+ },
+ {
+  "id": "v11-photon-zero",
+  "n": 11,
+  "name": "Photon Zero",
+  "type": "stamina",
+  "blades": 4,
+  "bit": "point",
+  "emblem": "dragon",
+  "metal": "Titanium",
+  "energy": "Cyan",
+  "color": [
+   0.0,
+   1.0,
+   0.9
+  ],
+  "stats": [
+   30,
+   53,
+   96
+  ],
+  "tris": 33056
+ },
+ {
+  "id": "v12-ion-bastion",
+  "n": 12,
+  "name": "Ion Bastion",
+  "type": "balance",
+  "blades": 4,
+  "bit": "gear",
+  "emblem": "bolt",
+  "metal": "Copper",
+  "energy": "Blue",
+  "color": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "stats": [
+   73,
+   57,
+   68
+  ],
+  "tris": 34256
+ },
+ {
+  "id": "v13-plasma-lancer",
+  "n": 13,
+  "name": "Plasma Lancer",
+  "type": "attack",
+  "blades": 3,
+  "bit": "gear",
+  "emblem": "crown",
+  "metal": "Crimson",
+  "energy": "Orange",
+  "color": [
+   1.0,
+   0.38,
+   0.02
+  ],
+  "stats": [
+   96,
+   40,
+   33
+  ],
+  "tris": 28322
+ },
+ {
+  "id": "v14-cryo-prime",
+  "n": 14,
+  "name": "Cryo Prime",
+  "type": "defense",
+  "blades": 5,
+  "bit": "ball",
+  "emblem": "star",
+  "metal": "Violet",
+  "energy": "White",
+  "color": [
+   0.75,
+   0.88,
+   1.0
+  ],
+  "stats": [
+   41,
+   98,
+   54
+  ],
+  "tris": 34970
+ },
+ {
+  "id": "v15-magma-reaver",
+  "n": 15,
+  "name": "Magma Reaver",
+  "type": "stamina",
+  "blades": 5,
+  "bit": "flat",
+  "emblem": "vortex",
+  "metal": "Gold",
+  "energy": "Purple",
+  "color": [
+   0.55,
+   0.15,
+   1.0
+  ],
+  "stats": [
+   35,
+   56,
+   87
+  ],
+  "tris": 34810
+ },
+ {
+  "id": "v16-volt-surge",
+  "n": 16,
+  "name": "Volt Surge",
+  "type": "balance",
+  "blades": 8,
+  "bit": "point",
+  "emblem": "dragon",
+  "metal": "Pearl",
+  "energy": "Yellow",
+  "color": [
+   1.0,
+   0.8,
+   0.05
+  ],
+  "stats": [
+   64,
+   63,
+   70
+  ],
+  "tris": 40168
+ },
+ {
+  "id": "v17-titan-cyclone",
+  "n": 17,
+  "name": "Titan Cyclone",
+  "type": "attack",
+  "blades": 6,
+  "bit": "point",
+  "emblem": "bolt",
+  "metal": "Emerald",
+  "energy": "Green",
+  "color": [
+   0.1,
+   1.0,
+   0.25
+  ],
+  "stats": [
+   90,
+   39,
+   40
+  ],
+  "tris": 36200
+ },
+ {
+  "id": "v18-specter-fang",
+  "n": 18,
+  "name": "Specter Fang",
+  "type": "defense",
+  "blades": 6,
+  "bit": "gear",
+  "emblem": "crown",
+  "metal": "Gunmetal",
+  "energy": "Pink",
+  "color": [
+   1.0,
+   0.1,
+   0.55
+  ],
+  "stats": [
+   37,
+   90,
+   45
+  ],
+  "tris": 37344
+ },
+ {
+  "id": "v19-raptor-halo",
+  "n": 19,
+  "name": "Raptor Halo",
+  "type": "stamina",
+  "blades": 3,
+  "bit": "ball",
+  "emblem": "star",
+  "metal": "BlackChrome",
+  "energy": "Green",
+  "color": [
+   0.1,
+   1.0,
+   0.25
+  ],
+  "stats": [
+   29,
+   50,
+   99
+  ],
+  "tris": 28662
+ },
+ {
+  "id": "v20-vortex-warden",
+  "n": 20,
+  "name": "Vortex Warden",
+  "type": "balance",
+  "blades": 6,
+  "bit": "flat",
+  "emblem": "vortex",
+  "metal": "Cobalt",
+  "energy": "Pink",
+  "color": [
+   1.0,
+   0.1,
+   0.55
+  ],
+  "stats": [
+   59,
+   64,
+   62
+  ],
+  "tris": 36564
+ },
+ {
+  "id": "v21-aether-zero",
+  "n": 21,
+  "name": "Aether Zero",
+  "type": "attack",
+  "blades": 4,
+  "bit": "flat",
+  "emblem": "dragon",
+  "metal": "Titanium",
+  "energy": "Red",
+  "color": [
+   1.0,
+   0.07,
+   0.04
+  ],
+  "stats": [
+   95,
+   40,
+   43
+  ],
+  "tris": 33236
+ },
+ {
+  "id": "v22-onyx-bastion",
+  "n": 22,
+  "name": "Onyx Bastion",
+  "type": "defense",
+  "blades": 8,
+  "bit": "point",
+  "emblem": "bolt",
+  "metal": "Copper",
+  "energy": "Cyan",
+  "color": [
+   0.0,
+   1.0,
+   0.9
+  ],
+  "stats": [
+   47,
+   83,
+   53
+  ],
+  "tris": 39280
+ },
+ {
+  "id": "v23-comet-lancer",
+  "n": 23,
+  "name": "Comet Lancer",
+  "type": "stamina",
+  "blades": 6,
+  "bit": "gear",
+  "emblem": "crown",
+  "metal": "Crimson",
+  "energy": "Blue",
+  "color": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "stats": [
+   33,
+   50,
+   86
+  ],
+  "tris": 36984
+ },
+ {
+  "id": "v24-nebula-prime",
+  "n": 24,
+  "name": "Nebula Prime",
+  "type": "balance",
+  "blades": 4,
+  "bit": "ball",
+  "emblem": "star",
+  "metal": "Violet",
+  "energy": "Orange",
+  "color": [
+   1.0,
+   0.38,
+   0.02
+  ],
+  "stats": [
+   65,
+   57,
+   72
+  ],
+  "tris": 33556
+ },
+ {
+  "id": "v25-eclipse-reaver",
+  "n": 25,
+  "name": "Eclipse Reaver",
+  "type": "attack",
+  "blades": 5,
+  "bit": "ball",
+  "emblem": "vortex",
+  "metal": "Gold",
+  "energy": "White",
+  "color": [
+   0.75,
+   0.88,
+   1.0
+  ],
+  "stats": [
+   85,
+   35,
+   43
+  ],
+  "tris": 34502
+ },
+ {
+  "id": "v26-drakon-lancer",
+  "n": 26,
+  "name": "Drakon Lancer",
+  "type": "defense",
+  "blades": 7,
+  "bit": "flat",
+  "emblem": "dragon",
+  "metal": "Pearl",
+  "energy": "Purple",
+  "color": [
+   0.55,
+   0.15,
+   1.0
+  ],
+  "stats": [
+   37,
+   92,
+   43
+  ],
+  "tris": 39018
+ },
+ {
+  "id": "v27-nova-prime",
+  "n": 27,
+  "name": "Nova Prime",
+  "type": "stamina",
+  "blades": 2,
+  "bit": "point",
+  "emblem": "bolt",
+  "metal": "Emerald",
+  "energy": "Yellow",
+  "color": [
+   1.0,
+   0.8,
+   0.05
+  ],
+  "stats": [
+   29,
+   58,
+   86
+  ],
+  "tris": 26920
+ },
+ {
+  "id": "v28-quasar-reaver",
+  "n": 28,
+  "name": "Quasar Reaver",
+  "type": "balance",
+  "blades": 6,
+  "bit": "gear",
+  "emblem": "crown",
+  "metal": "Gunmetal",
+  "energy": "Purple",
+  "color": [
+   0.55,
+   0.15,
+   1.0
+  ],
+  "stats": [
+   65,
+   68,
+   68
+  ],
+  "tris": 36882
+ },
+ {
+  "id": "v29-pulsar-surge",
+  "n": 29,
+  "name": "Pulsar Surge",
+  "type": "attack",
+  "blades": 4,
+  "bit": "gear",
+  "emblem": "star",
+  "metal": "BlackChrome",
+  "energy": "Yellow",
+  "color": [
+   1.0,
+   0.8,
+   0.05
+  ],
+  "stats": [
+   89,
+   42,
+   36
+  ],
+  "tris": 34144
+ },
+ {
+  "id": "v30-helix-cyclone",
+  "n": 30,
+  "name": "Helix Cyclone",
+  "type": "defense",
+  "blades": 6,
+  "bit": "ball",
+  "emblem": "vortex",
+  "metal": "Cobalt",
+  "energy": "Green",
+  "color": [
+   0.1,
+   1.0,
+   0.25
+  ],
+  "stats": [
+   46,
+   98,
+   46
+  ],
+  "tris": 37152
+ },
+ {
+  "id": "v31-zenith-fang",
+  "n": 31,
+  "name": "Zenith Fang",
+  "type": "stamina",
+  "blades": 3,
+  "bit": "flat",
+  "emblem": "dragon",
+  "metal": "Titanium",
+  "energy": "Pink",
+  "color": [
+   1.0,
+   0.1,
+   0.55
+  ],
+  "stats": [
+   32,
+   53,
+   89
+  ],
+  "tris": 27054
+ },
+ {
+  "id": "v32-tempest-halo",
+  "n": 32,
+  "name": "Tempest Halo",
+  "type": "balance",
+  "blades": 4,
+  "bit": "point",
+  "emblem": "bolt",
+  "metal": "Copper",
+  "energy": "Red",
+  "color": [
+   1.0,
+   0.07,
+   0.04
+  ],
+  "stats": [
+   57,
+   64,
+   62
+  ],
+  "tris": 32436
+ },
+ {
+  "id": "v33-obsidian-warden",
+  "n": 33,
+  "name": "Obsidian Warden",
+  "type": "attack",
+  "blades": 3,
+  "bit": "point",
+  "emblem": "crown",
+  "metal": "Crimson",
+  "energy": "Cyan",
+  "color": [
+   0.0,
+   1.0,
+   0.9
+  ],
+  "stats": [
+   81,
+   45,
+   43
+  ],
+  "tris": 30162
+ },
+ {
+  "id": "v34-solar-zero",
+  "n": 34,
+  "name": "Solar Zero",
+  "type": "defense",
+  "blades": 8,
+  "bit": "gear",
+  "emblem": "star",
+  "metal": "Violet",
+  "energy": "Blue",
+  "color": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "stats": [
+   48,
+   84,
+   45
+  ],
+  "tris": 40216
+ },
+ {
+  "id": "v35-lunar-bastion",
+  "n": 35,
+  "name": "Lunar Bastion",
+  "type": "stamina",
+  "blades": 2,
+  "bit": "ball",
+  "emblem": "vortex",
+  "metal": "Gold",
+  "energy": "Orange",
+  "color": [
+   1.0,
+   0.38,
+   0.02
+  ],
+  "stats": [
+   29,
+   45,
+   96
+  ],
+  "tris": 27200
+ },
+ {
+  "id": "v36-photon-lancer",
+  "n": 36,
+  "name": "Photon Lancer",
+  "type": "balance",
+  "blades": 6,
+  "bit": "flat",
+  "emblem": "dragon",
+  "metal": "Pearl",
+  "energy": "White",
+  "color": [
+   0.75,
+   0.88,
+   1.0
+  ],
+  "stats": [
+   65,
+   66,
+   61
+  ],
+  "tris": 37044
+ },
+ {
+  "id": "v37-ion-prime",
+  "n": 37,
+  "name": "Ion Prime",
+  "type": "attack",
+  "blades": 5,
+  "bit": "flat",
+  "emblem": "bolt",
+  "metal": "Emerald",
+  "energy": "Orange",
+  "color": [
+   1.0,
+   0.38,
+   0.02
+  ],
+  "stats": [
+   85,
+   50,
+   32
+  ],
+  "tris": 33926
+ },
+ {
+  "id": "v38-plasma-reaver",
+  "n": 38,
+  "name": "Plasma Reaver",
+  "type": "defense",
+  "blades": 7,
+  "bit": "point",
+  "emblem": "crown",
+  "metal": "Gunmetal",
+  "energy": "White",
+  "color": [
+   0.75,
+   0.88,
+   1.0
+  ],
+  "stats": [
+   33,
+   84,
+   52
+  ],
+  "tris": 38322
+ },
+ {
+  "id": "v39-cryo-surge",
+  "n": 39,
+  "name": "Cryo Surge",
+  "type": "stamina",
+  "blades": 4,
+  "bit": "gear",
+  "emblem": "star",
+  "metal": "BlackChrome",
+  "energy": "Purple",
+  "color": [
+   0.55,
+   0.15,
+   1.0
+  ],
+  "stats": [
+   33,
+   45,
+   88
+  ],
+  "tris": 34568
+ },
+ {
+  "id": "v40-magma-cyclone",
+  "n": 40,
+  "name": "Magma Cyclone",
+  "type": "balance",
+  "blades": 4,
+  "bit": "ball",
+  "emblem": "vortex",
+  "metal": "Cobalt",
+  "energy": "Yellow",
+  "color": [
+   1.0,
+   0.8,
+   0.05
+  ],
+  "stats": [
+   65,
+   60,
+   64
+  ],
+  "tris": 33108
+ },
+ {
+  "id": "v41-volt-fang",
+  "n": 41,
+  "name": "Volt Fang",
+  "type": "attack",
+  "blades": 3,
+  "bit": "ball",
+  "emblem": "dragon",
+  "metal": "Titanium",
+  "energy": "Green",
+  "color": [
+   0.1,
+   1.0,
+   0.25
+  ],
+  "stats": [
+   89,
+   45,
+   38
+  ],
+  "tris": 28114
+ },
+ {
+  "id": "v42-titan-halo",
+  "n": 42,
+  "name": "Titan Halo",
+  "type": "defense",
+  "blades": 5,
+  "bit": "flat",
+  "emblem": "bolt",
+  "metal": "Copper",
+  "energy": "Pink",
+  "color": [
+   1.0,
+   0.1,
+   0.55
+  ],
+  "stats": [
+   47,
+   98,
+   57
+  ],
+  "tris": 34182
+ },
+ {
+  "id": "v43-specter-warden",
+  "n": 43,
+  "name": "Specter Warden",
+  "type": "stamina",
+  "blades": 5,
+  "bit": "point",
+  "emblem": "crown",
+  "metal": "Crimson",
+  "energy": "Red",
+  "color": [
+   1.0,
+   0.07,
+   0.04
+  ],
+  "stats": [
+   43,
+   51,
+   97
+  ],
+  "tris": 34494
+ },
+ {
+  "id": "v44-raptor-zero",
+  "n": 44,
+  "name": "Raptor Zero",
+  "type": "balance",
+  "blades": 8,
+  "bit": "gear",
+  "emblem": "star",
+  "metal": "Violet",
+  "energy": "Cyan",
+  "color": [
+   0.0,
+   1.0,
+   0.9
+  ],
+  "stats": [
+   71,
+   58,
+   69
+  ],
+  "tris": 41040
+ },
+ {
+  "id": "v45-vortex-bastion",
+  "n": 45,
+  "name": "Vortex Bastion",
+  "type": "attack",
+  "blades": 6,
+  "bit": "gear",
+  "emblem": "vortex",
+  "metal": "Gold",
+  "energy": "Blue",
+  "color": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "stats": [
+   82,
+   38,
+   35
+  ],
+  "tris": 37820
+ },
+ {
+  "id": "v46-aether-lancer",
+  "n": 46,
+  "name": "Aether Lancer",
+  "type": "defense",
+  "blades": 6,
+  "bit": "ball",
+  "emblem": "dragon",
+  "metal": "Pearl",
+  "energy": "Cyan",
+  "color": [
+   0.0,
+   1.0,
+   0.9
+  ],
+  "stats": [
+   36,
+   95,
+   46
+  ],
+  "tris": 35604
+ },
+ {
+  "id": "v47-onyx-prime",
+  "n": 47,
+  "name": "Onyx Prime",
+  "type": "stamina",
+  "blades": 3,
+  "bit": "flat",
+  "emblem": "bolt",
+  "metal": "Emerald",
+  "energy": "Blue",
+  "color": [
+   0.0,
+   0.5,
+   1.0
+  ],
+  "stats": [
+   28,
+   50,
+   99
+  ],
+  "tris": 28418
+ },
+ {
+  "id": "v48-comet-reaver",
+  "n": 48,
+  "name": "Comet Reaver",
+  "type": "balance",
+  "blades": 6,
+  "bit": "point",
+  "emblem": "crown",
+  "metal": "Gunmetal",
+  "energy": "Orange",
+  "color": [
+   1.0,
+   0.38,
+   0.02
+  ],
+  "stats": [
+   57,
+   63,
+   67
+  ],
+  "tris": 37268
+ },
+ {
+  "id": "v49-nebula-surge",
+  "n": 49,
+  "name": "Nebula Surge",
+  "type": "attack",
+  "blades": 4,
+  "bit": "point",
+  "emblem": "star",
+  "metal": "BlackChrome",
+  "energy": "White",
+  "color": [
+   0.75,
+   0.88,
+   1.0
+  ],
+  "stats": [
+   89,
+   34,
+   29
+  ],
+  "tris": 33092
+ },
+ {
+  "id": "v50-eclipse-cyclone",
+  "n": 50,
+  "name": "Eclipse Cyclone",
+  "type": "defense",
+  "blades": 8,
+  "bit": "gear",
+  "emblem": "vortex",
+  "metal": "Cobalt",
+  "energy": "Purple",
+  "color": [
+   0.55,
+   0.15,
+   1.0
+  ],
+  "stats": [
+   42,
+   86,
+   57
+  ],
+  "tris": 40620
+ }
+]

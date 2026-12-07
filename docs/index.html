@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DRAKON ZERO — 50 Battle Tops | JaKing Studios</title>
+<meta name="description" content="50 original sci-fi combat spinning tops modeled in Blender by JaKing Studios. Spin them in 3D in your browser.">
+<style>
+:root{--bg:#05070c;--panel:#0c111b;--line:#1b2536;--text:#e8eef8;--dim:#8794ab;--acc:#2fa8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+header{position:relative;min-height:56vh;display:flex;align-items:flex-end;background:#000 url(hero.jpg) center/cover no-repeat}
+header:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,12,.1),var(--bg))}
+.hd{position:relative;z-index:1;padding:32px clamp(16px,5vw,64px);max-width:900px}
+.kick{letter-spacing:.3em;font-size:12px;color:var(--acc);text-transform:uppercase}
+h1{font-size:clamp(34px,7vw,72px);line-height:1;margin:.15em 0;letter-spacing:.02em;text-wrap:balance}
+.hd p{color:#c4cfe2;max-width:60ch}
+main{padding:8px clamp(16px,5vw,64px) 64px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0;align-items:center}
+.bar button{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit}
+.bar button.on{border-color:var(--acc);color:var(--acc)}
+.bar span{color:var(--dim);margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--c);outline:none}
+.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#000}
+.card div{padding:10px 14px 14px}.card b{display:block;font-size:16px}
+.card small{color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px;box-shadow:0 0 8px var(--c)}
+#viewer{position:fixed;inset:0;background:#000;display:none;z-index:10}#viewer.open{display:block}
+#viewer canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;left:0;right:0;padding:16px clamp(12px,3vw,32px);display:flex;gap:10px;flex-wrap:wrap;align-items:center;pointer-events:none}
+.hud>*{pointer-events:auto}.hud.top{top:0;justify-content:space-between}.hud.bot{bottom:0;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent)}
+.hud h2{margin:0;font-size:clamp(20px,4vw,34px)}.hud small{color:var(--dim);display:block;text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.hud button{background:rgba(12,17,27,.85);color:var(--text);border:1px solid var(--line);padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit}
+.hud button.on{border-color:var(--acc);color:var(--acc)}
+.stats{display:flex;gap:14px;font-variant-numeric:tabular-nums}.stats i{font-style:normal;color:var(--dim);font-size:11px;display:block;letter-spacing:.08em}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);pointer-events:none}
+footer{padding:24px clamp(16px,5vw,64px);color:var(--dim);border-top:1px solid var(--line);font-size:13px}a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<header><div class="hd"><div class="kick">JaKing Studios · Champion Edition 2200</div><h1>DRAKON ZERO</h1>
+<p>50 original sci-fi combat spinning tops, modeled in Blender. Pick one to spin it in 3D with reactor pulses, energy trails, sparks and ground shockwaves.</p></div></header>
+<main><div class="bar" id="bar"></div><div class="grid" id="grid"></div></main>
+<footer>Modeled and rendered in Blender 5.3 (Cycles) by Jaineil Rana · JaKing Studios. Original designs; not affiliated with any toy brand. <a href="https://github.com/JaiGod/drakon-zero-battle-top">Source and .blend on GitHub</a></footer>
+<div id="viewer" role="dialog" aria-modal="true" aria-label="3D viewer"><div id="load">Loading model…</div>
+<div class="hud top"><div><small id="vt"></small><h2 id="vn"></h2></div><div style="display:flex;gap:8px"><button id="prev" aria-label="Previous top">◀</button><button id="next" aria-label="Next top">▶</button><button id="close">Close ✕</button></div></div>
+<div class="hud bot"><div class="stats" id="vs"></div><span style="flex:1"></span>
+<button id="bspin" class="on">Spin</button><button id="bfx" class="on">Effects</button><button id="bcombat">Combat mode</button><button id="bexp">Exploded</button>
+<label style="color:var(--dim)">Speed <input id="spd" type="range" min="0.2" max="3" step="0.1" value="1"></label></div></div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const $=id=>document.getElementById(id);
+const tops=await (await fetch('manifest.json')).json();
+const css=c=>`rgb(${c.map(x=>Math.round(40+215*x)).join(',')})`;
+let filter='all';
+const types=['all','attack','defense','stamina','balance'];
+function drawBar(){ $('bar').innerHTML=types.map(t=>`<button data-t="${t}" class="${t===filter?'on':''}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')+`<span>${tops.filter(t=>filter==='all'||t.type===filter).length} tops</span>`; }
+function drawGrid(){ $('grid').innerHTML=tops.filter(t=>filter==='all'||t.type===filter).map(t=>`<button class="card" data-n="${t.n}" style="--c:${css(t.color)}"><img loading="lazy" src="thumbs/${t.id}.jpg" alt="${t.name} battle top render"><div><small><span class="dot"></span>#${String(t.n).padStart(2,'0')} · ${t.type} · ${t.blades} blades</small><b>${t.name}</b></div></button>`).join(''); }
+$('bar').onclick=e=>{const t=e.target.dataset.t;if(t){filter=t;drawBar();drawGrid();}};
+$('grid').onclick=e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.n);};
+drawBar();drawGrid();
+// ---------- viewer ----------
+let renderer,scene,camera,controls,composer,bloom,cur=null,idx=0,S={spin:true,fx:true,combat:false,exp:false},sparks=null;
+const clock=new THREE.Clock();
+function init(){
+  renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;$('viewer').prepend(renderer.domElement);
+  scene=new THREE.Scene();scene.background=new THREE.Color(0x020306);
+  scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=0.55;
+  camera=new THREE.PerspectiveCamera(32,1,0.05,100);camera.position.set(3.1,2.3,3.6);
+  controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,-0.1,0);controls.minDistance=1.6;controls.maxDistance=12;
+  const k=new THREE.DirectionalLight(0xffffff,2.2);k.position.set(3,5,2);scene.add(k);
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(14,64),new THREE.MeshStandardMaterial({color:0x030407,roughness:0.25,metalness:0.6}));floor.rotation.x=-Math.PI/2;floor.position.y=-0.725;scene.add(floor);
+  composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
+  bloom=new UnrealBloomPass(new THREE.Vector2(1,1),0.75,0.5,0.82);composer.addPass(bloom);composer.addPass(new OutputPass());
+  addEventListener('resize',size);size();renderer.setAnimationLoop(tick);
+}
+function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);composer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+const draco=new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+const loader=new GLTFLoader().setDRACOLoader(draco);
+function makeSparks(color){
+  const n=260,g=new THREE.BufferGeometry(),p=new Float32Array(n*3),d=[];
+  for(let i=0;i<n;i++)d.push({life:Math.random(),a:Math.random()*6.283,v:0.8+Math.random()*1.8,u:Math.random()*1.2});
+  g.setAttribute('position',new THREE.BufferAttribute(p,3));
+  const m=new THREE.Points(g,new THREE.PointsMaterial({color,size:0.035,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));m.userData.d=d;return m;
+}
+function open(n){
+  if(!renderer)init();idx=tops.findIndex(t=>t.n===n);const t=tops[idx];$('viewer').classList.add('open');$('load').style.display='grid';
+  $('vn').textContent=t.name;$('vt').textContent=`#${String(t.n).padStart(2,'0')} · ${t.type} type · ${t.blades} blades · ${t.metal} / ${t.energy} · ${t.bit} bit`;
+  $('vs').innerHTML=['ATK','DEF','STA'].map((l,i)=>`<div><i>${l}</i>${t.stats[i]}</div>`).join('')+`<div><i>TRIS</i>${t.tris.toLocaleString()}</div>`;
+  if(cur){scene.remove(cur.obj);cur=null;} if(sparks){scene.remove(sparks);sparks=null;}
+  const col=new THREE.Color().setRGB(...t.color,THREE.SRGBColorSpace);
+  loader.load(`models/${t.id}.glb`,g=>{
+    if(tops[idx]!==t)return;const o=g.scene,c={obj:o,pulse:[],fx:[],waves:[],plates:[],layers:{}};
+    o.traverse(x=>{const nm=x.name;
+      if(/_Root$/.test(nm))c.root=x;else if(/_Reactor_Core$/.test(nm))c.core=x;else if(/_Top$/.test(nm))c.top=x;
+      else if(/_Layer1_Blade$/.test(nm))c.layers.l1=x;else if(/_Layer3_Bit$/.test(nm))c.layers.l3=x;
+      if(/_ArmorPlate_\d+$/.test(nm))c.plates.push(x);
+      if(/_FX_SparkEmitter/.test(nm))x.visible=false;
+      if(x.isMesh){
+        if(/_FX_/.test(nm)){x.material=x.material.clone();Object.assign(x.material,{transparent:true,opacity:0.45,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});c.fx.push(x);if(/Shockwave/.test(nm))c.waves.push(x);}
+        else if(x.material.emissiveIntensity>1&&!c.pulse.includes(x.material)){x.material.userData.e=x.material.emissiveIntensity;c.pulse.push(x.material);}
+      }});
+    if(c.top)c.top.rotation.order='YXZ';
+    scene.add(o);cur=c;sparks=makeSparks(col);scene.add(sparks);$('load').style.display='none';
+  });
+}
+let T=0,cm=0,ex=0;
+function tick(){
+  const dt=Math.min(clock.getDelta(),0.05);controls.update();
+  if(cur){const sp=+$('spd').value;if(S.spin)T+=dt*sp;
+    if(cur.root)cur.root.rotation.y=-T*14;if(cur.core)cur.core.rotation.y=T*4.5;
+    if(cur.top){cur.top.rotation.x=S.spin?0.035:0;cur.top.rotation.y=T*1.6;}
+    cm+=((S.combat?1:0)-cm)*Math.min(1,dt*5);ex+=((S.exp?1:0)-ex)*Math.min(1,dt*5);
+    cur.plates.forEach(p=>p.position.y=cm*0.035);
+    if(cur.layers.l1)cur.layers.l1.position.y=ex*0.55;if(cur.layers.l3)cur.layers.l3.position.y=-ex*0.45;
+    const pu=1+0.7*(0.5+0.5*Math.sin(T*6))+cm*0.8;cur.pulse.forEach(m=>m.emissiveIntensity=m.userData.e*(S.fx?pu:0.6));
+    cur.fx.forEach(f=>f.visible=S.fx&&S.spin&&!S.exp);
+    cur.waves.forEach((wv,i)=>{const ph=(T*0.75+i*0.5)%1;wv.scale.set(0.35+2.3*ph,1,0.35+2.3*ph);wv.material.opacity=0.5*(1-ph);});
+    if(sparks){sparks.visible=S.fx&&S.spin&&!S.exp;const p=sparks.geometry.attributes.position,d=sparks.userData.d;
+      for(let i=0;i<d.length;i++){const s=d[i];s.life+=dt*(1.2+s.v*0.4)*sp;if(s.life>1){s.life=0;s.a=Math.random()*6.283;}
+        const r=1.0+s.life*s.v;p.setXYZ(i,Math.cos(s.a)*r,0.1+s.u*s.life-1.4*s.life*s.life,Math.sin(s.a)*r);}
+      p.needsUpdate=true;}
+    bloom.strength=S.fx?0.75+cm*0.35:0.25;}
+  composer.render();
+}
+const tog=(id,k)=>$(id).onclick=()=>{S[k]=!S[k];$(id).classList.toggle('on',S[k]);};
+tog('bspin','spin');tog('bfx','fx');tog('bcombat','combat');tog('bexp','exp');
+const closeV=()=>$('viewer').classList.remove('open');$('close').onclick=closeV;
+const step=d=>open(tops[(idx+d+tops.length)%tops.length].n);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+addEventListener('keydown',e=>{if(!$('viewer').classList.contains('open'))return;if(e.key==='Escape')closeV();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+</script></body></html>
