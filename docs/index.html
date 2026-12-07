@@ -44,7 +44,7 @@ footer{padding:24px clamp(16px,5vw,64px);color:var(--dim);border-top:1px solid v
 <div id="viewer" role="dialog" aria-modal="true" aria-label="3D viewer"><div id="load">Loading model…</div>
 <div class="hud top"><div><small id="vt"></small><h2 id="vn"></h2></div><div style="display:flex;gap:8px"><button id="prev" aria-label="Previous top">◀</button><button id="next" aria-label="Next top">▶</button><button id="close">Close ✕</button></div></div>
 <div class="hud bot"><div class="stats" id="vs"></div><span style="flex:1"></span>
-<button id="bspin" class="on">Spin</button><button id="bfx" class="on">Effects</button><button id="bcombat">Combat mode</button><button id="bexp">Exploded</button>
+<button id="bspin" class="on">Spin</button><button id="bfx" class="on">Effects</button><button id="bcombat">Combat mode</button><button id="bexp">Exploded</button><button id="bmus" title="Original synth soundtrack generated live in your browser">Music</button><button id="bload" title="Play your own audio file and make the top react to it">Load track</button><input id="mfile" type="file" accept="audio/*" hidden>
 <label style="color:var(--dim)">Speed <input id="spd" type="range" min="0.2" max="3" step="0.1" value="1"></label></div></div>
 <script type="module">
 import * as THREE from 'three';
@@ -104,7 +104,7 @@ function open(n){
       else if(/_Layer1_Blade$/.test(nm))c.layers.l1=x;else if(/_Layer3_Bit$/.test(nm))c.layers.l3=x;
       if(/_ArmorPlate_\d+$/.test(nm))c.plates.push(x);
       if(/_FX_SparkEmitter/.test(nm))x.visible=false;
-      if(x.isMesh){
+      if(x.isMesh){const mm=x.material;if(mm.anisotropy)mm.anisotropy=0;if(mm.transmission>0){const full=mm.transmission>0.9;mm.transmission=0;mm.transparent=true;mm.opacity=full?0.32:0.82;mm.depthWrite=!full;mm.roughness=0.06;mm.metalness=0.25;}
         if(/_FX_/.test(nm)){x.material=x.material.clone();Object.assign(x.material,{transparent:true,opacity:0.45,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});c.fx.push(x);if(/Shockwave/.test(nm))c.waves.push(x);}
         else if(x.material.emissiveIntensity>1&&!c.pulse.includes(x.material)){x.material.userData.e=x.material.emissiveIntensity;c.pulse.push(x.material);}
       }});
@@ -115,25 +115,43 @@ function open(n){
 let T=0,cm=0,ex=0;
 function tick(){
   const dt=Math.min(clock.getDelta(),0.05);controls.update();
-  if(cur){const sp=+$('spd').value;if(S.spin)T+=dt*sp;
+  if(cur){const sp=+$('spd').value;const au=audio();if(S.spin)T+=dt*sp*(1+au.bass*0.9);cur.obj.scale.setScalar(1+au.bass*0.04);
     if(cur.root)cur.root.rotation.y=-T*14;if(cur.core)cur.core.rotation.y=T*4.5;
     if(cur.top){cur.top.rotation.x=S.spin?0.035:0;cur.top.rotation.y=T*1.6;}
     cm+=((S.combat?1:0)-cm)*Math.min(1,dt*5);ex+=((S.exp?1:0)-ex)*Math.min(1,dt*5);
     cur.plates.forEach(p=>p.position.y=cm*0.035);
     if(cur.layers.l1)cur.layers.l1.position.y=ex*0.55;if(cur.layers.l3)cur.layers.l3.position.y=-ex*0.45;
-    const pu=1+0.7*(0.5+0.5*Math.sin(T*6))+cm*0.8;cur.pulse.forEach(m=>m.emissiveIntensity=m.userData.e*(S.fx?pu:0.6));
+    const pu=1+0.7*(0.5+0.5*Math.sin(T*6))+cm*0.8+au.bass*2.4;cur.pulse.forEach(m=>m.emissiveIntensity=m.userData.e*(S.fx?pu:0.6));
     cur.fx.forEach(f=>f.visible=S.fx&&S.spin&&!S.exp);
-    cur.waves.forEach((wv,i)=>{const ph=(T*0.75+i*0.5)%1;wv.scale.set(0.35+2.3*ph,1,0.35+2.3*ph);wv.material.opacity=0.5*(1-ph);});
+    cur.waves.forEach((wv,i)=>{const ph=(T*0.75+i*0.5)%1;wv.scale.set(0.35+2.3*ph,1,0.35+2.3*ph);wv.material.opacity=(0.5+au.bass*0.5)*(1-ph);});
     if(sparks){sparks.visible=S.fx&&S.spin&&!S.exp;const p=sparks.geometry.attributes.position,d=sparks.userData.d;
       for(let i=0;i<d.length;i++){const s=d[i];s.life+=dt*(1.2+s.v*0.4)*sp;if(s.life>1){s.life=0;s.a=Math.random()*6.283;}
         const r=1.0+s.life*s.v;p.setXYZ(i,Math.cos(s.a)*r,0.1+s.u*s.life-1.4*s.life*s.life,Math.sin(s.a)*r);}
-      p.needsUpdate=true;}
-    bloom.strength=S.fx?0.75+cm*0.35:0.25;}
+      p.needsUpdate=true;sparks.material.size=0.035*(1+au.treb*2.5);}
+    bloom.strength=S.fx?0.75+cm*0.35+au.bass*0.8:0.25;}
   composer.render();
 }
+
+// ---------- music: original procedural synth track (Web Audio) + analyser that drives the effects ----------
+let AC=null,an=null,fd=null,playing=false,srcNode=null,timer=null,master=null,noiseBuf=null,step=0,nextT=0;
+function audio(){if(!an||!playing)return{bass:0,treb:0};an.getByteFrequencyData(fd);let b=0,t=0;for(let i=1;i<9;i++)b+=fd[i];for(let i=60;i<160;i++)t+=fd[i];return{bass:Math.min(1,Math.pow(b/8/255,2)*1.6),treb:Math.min(1,t/100/255*2)};}
+function ensureAC(){if(!AC){AC=new AudioContext();an=AC.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=0.6;fd=new Uint8Array(an.frequencyBinCount);master=AC.createGain();master.gain.value=0.5;master.connect(an);an.connect(AC.destination);}AC.resume();}
+const scale=[0,3,5,7,10],rootN=45,hz=m=>440*Math.pow(2,(m-69)/12);
+function note(type,f,t,d,g,cut){const o=AC.createOscillator(),ga=AC.createGain(),fl=AC.createBiquadFilter();o.type=type;o.frequency.setValueAtTime(f,t);fl.type='lowpass';fl.frequency.value=cut;ga.gain.setValueAtTime(g,t);ga.gain.exponentialRampToValueAtTime(0.001,t+d);o.connect(fl).connect(ga).connect(master);o.start(t);o.stop(t+d+0.02);return o;}
+function kick(t){note('sine',150,t,0.28,1.0,800).frequency.exponentialRampToValueAtTime(42,t+0.12);}
+function hat(t){const n=AC.createBufferSource(),ga=AC.createGain(),fl=AC.createBiquadFilter();n.buffer=noiseBuf;fl.type='highpass';fl.frequency.value=7000;ga.gain.setValueAtTime(0.18,t);ga.gain.exponentialRampToValueAtTime(0.001,t+0.05);n.connect(fl).connect(ga).connect(master);n.start(t);n.stop(t+0.06);}
+function sched(){const spb=60/128/4;while(nextT<AC.currentTime+0.15){const s=step%64,off=[0,0,-4,-2][Math.floor(s/16)%4];
+  if(s%4===0)kick(nextT);if(s%2===1)hat(nextT);if(s%4!==0)note('sawtooth',hz(rootN-12+off),nextT,0.14,0.22,500);
+  note('square',hz(rootN+12+off+scale[[0,2,4,2,3,4,1,3][s%8]]+(s%16>11?12:0)),nextT,0.16,0.07,2400);nextT+=spb;step++;}}
+function stopMusic(){clearInterval(timer);timer=null;if(srcNode){try{srcNode.stop();}catch(e){}srcNode=null;}playing=false;$('bmus').classList.remove('on');}
+function startSynth(){stopMusic();ensureAC();if(!noiseBuf){noiseBuf=AC.createBuffer(1,AC.sampleRate*0.1,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+  nextT=AC.currentTime+0.05;step=0;timer=setInterval(sched,40);playing=true;$('bmus').classList.add('on');}
+$('bmus').onclick=()=>playing?stopMusic():startSynth();
+$('bload').onclick=()=>$('mfile').click();
+$('mfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;stopMusic();ensureAC();const buf=await AC.decodeAudioData(await f.arrayBuffer());srcNode=AC.createBufferSource();srcNode.buffer=buf;srcNode.loop=true;srcNode.connect(master);srcNode.start();playing=true;$('bmus').classList.add('on');};
 const tog=(id,k)=>$(id).onclick=()=>{S[k]=!S[k];$(id).classList.toggle('on',S[k]);};
 tog('bspin','spin');tog('bfx','fx');tog('bcombat','combat');tog('bexp','exp');
-const closeV=()=>$('viewer').classList.remove('open');$('close').onclick=closeV;
+const closeV=()=>{$('viewer').classList.remove('open');stopMusic();};$('close').onclick=closeV;
 const step=d=>open(tops[(idx+d+tops.length)%tops.length].n);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 addEventListener('keydown',e=>{if(!$('viewer').classList.contains('open'))return;if(e.key==='Escape')closeV();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
 </script></body></html>
