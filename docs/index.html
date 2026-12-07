@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DRAKON ZERO — 50 Battle Tops | JaKing Studios</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23061022' stroke='%232fa8ff' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%232fa8ff'/%3E%3C/svg%3E">
 <meta name="description" content="50 original sci-fi combat spinning tops modeled in Blender by JaKing Studios. Spin them in 3D in your browser.">
 <style>
 :root{--bg:#05070c;--panel:#0c111b;--line:#1b2536;--text:#e8eef8;--dim:#8794ab;--acc:#2fa8ff}
@@ -92,7 +93,7 @@ function makeSparks(color){
   const m=new THREE.Points(g,new THREE.PointsMaterial({color,size:0.035,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));m.userData.d=d;return m;
 }
 function open(n){
-  if(!renderer)init();idx=tops.findIndex(t=>t.n===n);const t=tops[idx];$('viewer').classList.add('open');$('load').style.display='grid';
+  if(!renderer)init();document.body.style.overflow='hidden';idx=tops.findIndex(t=>t.n===n);const t=tops[idx];$('viewer').classList.add('open');$('load').textContent='Loading model…';$('load').style.display='grid';
   $('vn').textContent=t.name;$('vt').textContent=`#${String(t.n).padStart(2,'0')} · ${t.type} type · ${t.blades} blades · ${t.metal} / ${t.energy} · ${t.bit} bit`;
   $('vs').innerHTML=['ATK','DEF','STA'].map((l,i)=>`<div><i>${l}</i>${t.stats[i]}</div>`).join('')+`<div><i>TRIS</i>${t.tris.toLocaleString()}</div>`;
   if(cur){scene.remove(cur.obj);cur=null;} if(sparks){scene.remove(sparks);sparks=null;}
@@ -110,7 +111,7 @@ function open(n){
       }});
     if(c.top)c.top.rotation.order='YXZ';
     scene.add(o);cur=c;sparks=makeSparks(col);scene.add(sparks);$('load').style.display='none';
-  });
+  },undefined,()=>{$('load').textContent='Could not load this model. Check your connection and try again.';});
 }
 let T=0,cm=0,ex=0;
 function tick(){
@@ -151,7 +152,7 @@ $('bload').onclick=()=>$('mfile').click();
 $('mfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;stopMusic();ensureAC();const buf=await AC.decodeAudioData(await f.arrayBuffer());srcNode=AC.createBufferSource();srcNode.buffer=buf;srcNode.loop=true;srcNode.connect(master);srcNode.start();playing=true;$('bmus').classList.add('on');};
 const tog=(id,k)=>$(id).onclick=()=>{S[k]=!S[k];$(id).classList.toggle('on',S[k]);};
 tog('bspin','spin');tog('bfx','fx');tog('bcombat','combat');tog('bexp','exp');
-const closeV=()=>{$('viewer').classList.remove('open');stopMusic();};$('close').onclick=closeV;
+const closeV=()=>{$('viewer').classList.remove('open');document.body.style.overflow='';stopMusic();};$('close').onclick=closeV;
 const step=d=>open(tops[(idx+d+tops.length)%tops.length].n);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 addEventListener('keydown',e=>{if(!$('viewer').classList.contains('open'))return;if(e.key==='Escape')closeV();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
 </script></body></html>
