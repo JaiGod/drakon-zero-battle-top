@@ -25,6 +25,10 @@
 - Four types (attack, defense, stamina, balance) with different blade profiles, 2 to 8 blades, 10 metals, 9 energy colors, 5 emblems, 4 bit tips
 - Animation in the .blend (240 frames at 30 fps): high-speed spin, counter-rotating reactor core, precession wobble, pulsing energy lines, spin trails, ground shockwaves, spark particles, and a combat-mode transformation (plates rise and attack edges extend from frame 96)
 
+## Music
+
+Music: The Nymph's Quest by Shane Ivers - https://www.silvermansound.com, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). In the viewer, the Music button plays it and the top's glow, spin, sparks and shockwaves react to the beat.
+
 ## Honest notes
 
 - Materials are procedural Principled BSDF shaders. There are no baked 4K texture maps yet, so the GLB files carry base PBR values only.

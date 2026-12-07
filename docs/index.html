@@ -41,11 +41,11 @@ footer{padding:24px clamp(16px,5vw,64px);color:var(--dim);border-top:1px solid v
 <header><div class="hd"><div class="kick">JaKing Studios · Champion Edition 2200</div><h1>DRAKON ZERO</h1>
 <p>50 original sci-fi combat spinning tops, modeled in Blender. Pick one to spin it in 3D with reactor pulses, energy trails, sparks and ground shockwaves.</p></div></header>
 <main><div class="bar" id="bar"></div><div class="grid" id="grid"></div></main>
-<footer>Modeled and rendered in Blender 5.3 (Cycles) by Jaineil Rana · JaKing Studios. Original designs; not affiliated with any toy brand. <a href="https://github.com/JaiGod/drakon-zero-battle-top">Source and .blend on GitHub</a></footer>
+<footer>Modeled and rendered in Blender 5.3 (Cycles) by Jaineil Rana · JaKing Studios. Original designs; not affiliated with any toy brand. Music: The Nymph's Quest by Shane Ivers - <a href="https://www.silvermansound.com">https://www.silvermansound.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). <a href="https://github.com/JaiGod/drakon-zero-battle-top">Source and .blend on GitHub</a></footer>
 <div id="viewer" role="dialog" aria-modal="true" aria-label="3D viewer"><div id="load">Loading model…</div>
 <div class="hud top"><div><small id="vt"></small><h2 id="vn"></h2></div><div style="display:flex;gap:8px"><button id="prev" aria-label="Previous top">◀</button><button id="next" aria-label="Next top">▶</button><button id="close">Close ✕</button></div></div>
 <div class="hud bot"><div class="stats" id="vs"></div><span style="flex:1"></span>
-<button id="bspin" class="on">Spin</button><button id="bfx" class="on">Effects</button><button id="bcombat">Combat mode</button><button id="bexp">Exploded</button><button id="bmus" title="Original synth soundtrack generated live in your browser">Music</button><button id="bload" title="Play your own audio file and make the top react to it">Load track</button><input id="mfile" type="file" accept="audio/*" hidden>
+<button id="bspin" class="on">Spin</button><button id="bfx" class="on">Effects</button><button id="bcombat">Combat mode</button><button id="bexp">Exploded</button><button id="bmus" title="The Nymph's Quest by Shane Ivers (CC BY 4.0)">Music</button><button id="bload" title="Play your own audio file and make the top react to it">Load track</button><input id="mfile" type="file" accept="audio/*" hidden>
 <label style="color:var(--dim)">Speed <input id="spd" type="range" min="0.2" max="3" step="0.1" value="1"></label></div></div>
 <script type="module">
 import * as THREE from 'three';
@@ -147,7 +147,13 @@ function sched(){const spb=60/128/4;while(nextT<AC.currentTime+0.15){const s=ste
 function stopMusic(){clearInterval(timer);timer=null;if(srcNode){try{srcNode.stop();}catch(e){}srcNode=null;}playing=false;$('bmus').classList.remove('on');}
 function startSynth(){stopMusic();ensureAC();if(!noiseBuf){noiseBuf=AC.createBuffer(1,AC.sampleRate*0.1,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
   nextT=AC.currentTime+0.05;stepN=0;timer=setInterval(sched,40);playing=true;$('bmus').classList.add('on');}
-$('bmus').onclick=()=>playing?stopMusic():startSynth();
+let trackBuf=null;
+async function startTrack(){stopMusic();ensureAC();$('bmus').textContent='Loading…';
+  try{if(!trackBuf)trackBuf=await AC.decodeAudioData(await (await fetch('audio/the-nymphs-quest.mp3')).arrayBuffer());
+    srcNode=AC.createBufferSource();srcNode.buffer=trackBuf;srcNode.loop=true;srcNode.connect(master);srcNode.start();playing=true;$('bmus').classList.add('on');}
+  catch(e){startSynth();}
+  $('bmus').textContent='Music';}
+$('bmus').onclick=()=>playing?stopMusic():startTrack();
 $('bload').onclick=()=>$('mfile').click();
 $('mfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;stopMusic();ensureAC();const buf=await AC.decodeAudioData(await f.arrayBuffer());srcNode=AC.createBufferSource();srcNode.buffer=buf;srcNode.loop=true;srcNode.connect(master);srcNode.start();playing=true;$('bmus').classList.add('on');};
 const tog=(id,k)=>$(id).onclick=()=>{S[k]=!S[k];$(id).classList.toggle('on',S[k]);};
